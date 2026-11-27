@@ -1,15 +1,15 @@
 import { useState, type FormEvent, type ChangeEvent } from "react"
 import { useNavigate } from "react-router-dom"
-import type { Zglos } from "./App";
+import type { Reports } from "./App";
 
 interface formularzProps {
-  Dodaj: (Zgloszenie: Omit<Zglos, "id" | "status">) => void
+  Dodaj: (Zgloszenie: Omit<Reports, "id" | "status">) => void
 }
 
 export function Problemy({ Dodaj }: formularzProps) {
   const Navigate = useNavigate()
 
-  
+   
 
 const [form, setform] = useState({
     tytul: '',

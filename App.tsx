@@ -4,7 +4,7 @@ import Problemy from "./formularz"
 import Widok from "./WidokDashboard";
 import "./Apps.css"
 
-export interface Zglos {
+export interface Reports {
   id: number;
   tytul: string;
   opis: string;
@@ -12,11 +12,11 @@ export interface Zglos {
   status: boolean;
 }
 
-export type kategoria = 'Sprzet' | 'Internet' | 'Kod'
+export type Category = 'Sprzet' | 'Internet' | 'Kod'
 
 export function Dashboard() {
 
-  const [listazgloszen, setlistazgloszen] = useState<Zglos[]>(() => {
+  const [report, setreport] = useState<Reports[]>(() => {
   const saved = localStorage.getItem("zgloszenia") 
 
   if(saved) {
@@ -38,7 +38,7 @@ return [
     {
       id: 2,
       tytul: "Problem z React",
-      opis: "Niedopracowana funkcja AbortController w API",
+      opis: "Niedopracowany AbortController w API",
       kategoria: "Kod",
       status: false
     }
@@ -48,32 +48,32 @@ return [
 
 
   useEffect(() => {
-    localStorage.setItem("zgloszenia", JSON.stringify(listazgloszen))
-  } ,[listazgloszen])
+    localStorage.setItem("zgloszenia", JSON.stringify(report))
+  } ,[report])
 
   
-  const Dodaj = (nowe: Omit<Zglos, "id" | "status">) => {
-    const noweZgloszenie: Zglos = {
+  const Add = (nowe: Omit<Reports, "id" | "status">) => {
+    const noweZgloszenie: Reports = {
       ...nowe,
       id: Date.now(),
       status: false,
     }
-    setlistazgloszen((prev) => [...prev, noweZgloszenie])
+    setreport((prev) => [...prev, noweZgloszenie])
   }
 
-  const ZmianaStatusu = (idStatusu: number) => {
-    const nowaLista = listazgloszen.map((item) => {
+  const ChangeStatus = (idStatusu: number) => {
+    const newList = report.map((item) => {
       if (item.id === idStatusu) {
         return { ...item, status: !item.status }
       }
       return item
     })
-    setlistazgloszen(nowaLista)
+    setreport(newList)
   }
 
-  const UsunProblem = (idProblemu: number) => {
-    const nowaLista = listazgloszen.filter((item) => idProblemu !== item.id)
-    setlistazgloszen(nowaLista)
+  const DeleteReport = (idProblemu: number) => {
+    const nowaLista = report.filter((item) => idProblemu !== item.id)
+    setreport(nowaLista)
   }
 
   return (
@@ -88,14 +88,14 @@ return [
   path="/" 
   element={
     <Widok
-      listazgloszen={listazgloszen} 
-      ZmianaStatusu={ZmianaStatusu} 
-      UsunProblem={UsunProblem} 
+      reportlist={report} 
+      ChangeStatus={ChangeStatus} 
+      DeleteReport={DeleteReport} 
     />
   } 
 />
        
-        <Route path="/dodaj" element={<Problemy Dodaj={Dodaj} />} />
+        <Route path="/dodaj" element={<Problemy Dodaj={Add} />} />
       </Routes>
     </BrowserRouter>
   )
