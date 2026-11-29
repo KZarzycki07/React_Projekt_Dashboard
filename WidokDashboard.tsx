@@ -12,7 +12,7 @@ interface PropsView {
 
 
 
-    export default function Widok({reportlist,ChangeStatus,DeleteReport} : PropsView) {
+    export default function View({reportlist,ChangeStatus,DeleteReport} : PropsView) {
     const [category,setcategory] = useState<"all" | Category>("all")
 
     const FilteredCategory = 
@@ -35,7 +35,10 @@ interface PropsView {
        
                     {FilteredCategory.map((item) =>
                         <li key={item.id}>
-                            {item.kategoria} {item.tytul} {item.opis} {item.status ? 'Rozwiązano' : 'Nierozwiązano'}
+                           <p> Kategoria: <span> {item.kategoria} </span> </p>
+                            <p> Tytuł Problemu: <span>{item.tytul}</span> </p>
+                            <p>Opis Problemu: <span>{item.opis}</span> </p> 
+                            <p>{item.status ? 'Rozwiązano' : 'Nierozwiązano'}</p>
                             <button onClick={() => ChangeStatus(item.id)}>
                                 {item.status ? 'Rozwiązano' : 'Problem wciąż wystepuje'}
                                 {item.status ? '✅' : '❌'}

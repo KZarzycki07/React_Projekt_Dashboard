@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react"
 import { Route, BrowserRouter, Routes, Link } from "react-router-dom"
-import Problemy from "./formularz"
-import Widok from "./WidokDashboard";
+import Problems from "./formularz"
+import View from "./WidokDashboard";
 import "./Apps.css"
 
 export interface Reports {
   id: number;
   tytul: string;
   opis: string;
-  kategoria: string;
+  kategoria: Category;
   status: boolean;
 }
 
@@ -53,17 +53,17 @@ return [
 
   
   const Add = (nowe: Omit<Reports, "id" | "status">) => {
-    const noweZgloszenie: Reports = {
+    const NewReport: Reports = {
       ...nowe,
       id: Date.now(),
       status: false,
     }
-    setreport((prev) => [...prev, noweZgloszenie])
+    setreport((prev) => [...prev, NewReport])
   }
 
-  const ChangeStatus = (idStatusu: number) => {
+  const ChangeStatus = (idStatus: number) => {
     const newList = report.map((item) => {
-      if (item.id === idStatusu) {
+      if (item.id === idStatus) {
         return { ...item, status: !item.status }
       }
       return item
@@ -71,8 +71,8 @@ return [
     setreport(newList)
   }
 
-  const DeleteReport = (idProblemu: number) => {
-    const nowaLista = report.filter((item) => idProblemu !== item.id)
+  const DeleteReport = (ProblemId: number) => {
+    const nowaLista = report.filter((item) => ProblemId !== item.id)
     setreport(nowaLista)
   }
 
@@ -80,14 +80,14 @@ return [
     <BrowserRouter>
       <nav>
         <Link to={"/"}>Dashboard</Link>
-        <Link to={"/dodaj"}>Zgłoś problem</Link>
+        <Link to={"/Add"}>Zgłoś problem</Link>
       </nav>
 
       <Routes>
         <Route 
   path="/" 
   element={
-    <Widok
+    <View
       reportlist={report} 
       ChangeStatus={ChangeStatus} 
       DeleteReport={DeleteReport} 
@@ -95,7 +95,7 @@ return [
   } 
 />
        
-        <Route path="/dodaj" element={<Problemy Dodaj={Add} />} />
+        <Route path="/Add" element={<Problems Add={Add} />} />
       </Routes>
     </BrowserRouter>
   )

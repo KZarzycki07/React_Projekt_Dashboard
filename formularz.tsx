@@ -1,23 +1,27 @@
 import { useState, type FormEvent, type ChangeEvent } from "react"
 import { useNavigate } from "react-router-dom"
-import type { Reports } from "./App";
+import type {Category, Reports } from "./App";
 
-interface formularzProps {
-  Dodaj: (Zgloszenie: Omit<Reports, "id" | "status">) => void
+interface FormProps {
+  Add: (Zgloszenie: Omit<Reports, "id" | "status">) => void
 }
 
-export function Problemy({ Dodaj }: formularzProps) {
-  const Navigate = useNavigate()
+export function Problems({ Add }: FormProps) {
+  const navigate = useNavigate()
 
-   
+   interface FormState {
+   tytul: string,
+    opis: string,
+    kategoria: Category
+   }
 
-const [form, setform] = useState({
-    tytul: '',
-    opis: '',
-    kategoria: 'Sprzet' 
+const [form, setform] = useState<FormState>({
+    tytul: "",
+    opis: "",
+    kategoria: "Sprzet"
   })
 
-  const ObslugaZmiany = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const Changes = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
  setform(prev => ({
   ...prev,
   [e.target.name]: e.target.value 
@@ -25,25 +29,25 @@ const [form, setform] = useState({
 }
  
 
-  const WyslijZgloszenie = (e: FormEvent) => {
+  const SentReport = (e: FormEvent) => {
     e.preventDefault()
-    Dodaj(form)
-    Navigate("/")
+    Add(form)
+    navigate("/")
   }
 
   return (
     <div id="flex">
-      <form onSubmit={WyslijZgloszenie}>
+      <form onSubmit={SentReport}>
         <input 
           type="text" 
           name="tytul"
           placeholder="Tytuł problemu"
           value={form.tytul}
-          onChange={ObslugaZmiany}
+          onChange={Changes}
           required
         />
 
-        <select name="kategoria" onChange={ObslugaZmiany} value={form.kategoria}>
+        <select name="kategoria" onChange={Changes} value={form.kategoria}>
           <option value="Sprzet">Sprzęt</option>
           <option value="Internet">Internet</option>
           <option value="Kod">Kod</option>
@@ -53,7 +57,7 @@ const [form, setform] = useState({
           name="opis" 
           placeholder="Opis problemu..."
           value={form.opis} 
-          onChange={ObslugaZmiany}
+          onChange={Changes}
           required
         />
 
@@ -64,4 +68,4 @@ const [form, setform] = useState({
 } 
 
 
-export default Problemy
+export default Problems
